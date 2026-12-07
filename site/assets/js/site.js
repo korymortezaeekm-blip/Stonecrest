@@ -37,6 +37,14 @@
     els.forEach((el) => el.classList.add('is-in'));
   }
 
+  // Services accordion: open the service named in the URL hash (e.g. services.html#fractional).
+  const openFromHash = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
   // Contact form: posts to the configured endpoint, or opens the visitor's email app if none is set.
   const form = document.getElementById('contact-form');
   if (!form) return;
@@ -59,7 +67,7 @@
       const lines = [
         'Name: ' + data.name, 'Company: ' + data.company, 'Email: ' + data.email,
         'Phone: ' + (data.phone || '—'), 'City: ' + (data.city || '—'),
-        'Team size: ' + (data.team || '—'), 'Interested in: ' + (data.help || '—'),
+        'Approx. employees: ' + (data.team || '—'), 'Interested in: ' + (data.help || '—'),
         '', data.message || '',
       ];
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Discovery call request — ' + data.company) +

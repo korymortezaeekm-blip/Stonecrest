@@ -23,7 +23,7 @@
           <div class="direct">
             <a href="mailto:{{email}}">{{i:mail}} {{email}}</a>
             {{phoneLink}}
-            <span style="display:inline-flex;gap:10px;align-items:center;color:#c5d1df">{{i:pin}} Central Minnesota, St. Cloud &amp; the Twin Cities Metro</span>
+            <span style="display:inline-flex;gap:10px;align-items:center;color:#c5d1df">{{i:pin}} Based in Central Minnesota. Serving businesses statewide.</span>
           </div>
         </aside>
 
@@ -34,16 +34,8 @@
           <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field field--full"><label for="city">City / location <span class="opt">(optional)</span></label><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="St. Cloud, Maple Grove, Minneapolis&hellip;"></div>
-          <fieldset class="field--full">
-            <legend>Approximate team size</legend>
-            <div class="pills">
-              <label><input type="radio" name="team" value="1–10"><span>1&ndash;10</span></label>
-              <label><input type="radio" name="team" value="11–25"><span>11&ndash;25</span></label>
-              <label><input type="radio" name="team" value="26–50"><span>26&ndash;50</span></label>
-              <label><input type="radio" name="team" value="50+"><span>50+</span></label>
-            </div>
-          </fieldset>
+          <div class="field"><label for="city">City / location <span class="opt">(optional)</span></label><input id="city" name="city" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label for="team">Approximate number of employees <span class="opt">(optional)</span></label><input id="team" name="team" type="text" inputmode="numeric" autocomplete="off"></div>
           <fieldset class="field--full">
             <legend>How can we help?</legend>
             <div class="pills">
@@ -51,6 +43,7 @@
               <label><input type="radio" name="help" value="Handbook / MN Compliance"><span>Handbook / MN Compliance</span></label>
               <label><input type="radio" name="help" value="Hiring & Retention"><span>Hiring &amp; Retention</span></label>
               <label><input type="radio" name="help" value="AI in HR Training"><span>AI in HR Training</span></label>
+              <label><input type="radio" name="help" value="As-needed HR support"><span>As-needed HR support</span></label>
               <label><input type="radio" name="help" value="Other"><span>Other</span></label>
             </div>
           </fieldset>

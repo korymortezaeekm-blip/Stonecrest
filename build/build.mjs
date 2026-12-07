@@ -88,7 +88,8 @@ function layout(file, meta, body) {
     email: site.email,
     ...(site.phone ? { telephone: site.phone } : {}),
     description: meta.description,
-    areaServed: ['Central Minnesota', 'St. Cloud, MN', 'Twin Cities Metro, MN'],
+    areaServed: ['Minnesota'],
+    slogan: 'Strengthening the Foundation of Every Business',
     founder: { '@type': 'Person', name: 'Angela Mortezaee', jobTitle: 'Founder & Principal HR Consultant' },
     knowsAbout: ['Fractional HR', 'Employee handbooks', 'Minnesota Earned Sick and Safe Time', 'Minnesota Paid Leave', 'Manufacturing HR', 'AI in HR'],
   })}</script>`;
@@ -135,7 +136,7 @@ ${body}
       <div class="footer-grid">
         <div>
           ${logo}
-          <p class="mission">Senior HR leadership for Minnesota businesses, without the full-time overhead.</p>
+          <p class="mission">Strengthening the Foundation of Every Business</p>
         </div>
         <div>
           <h2>Quick links</h2>
@@ -146,7 +147,7 @@ ${body}
         </div>
         <div>
           <h2>Service area</h2>
-          <p>Serving Central Minnesota, St. Cloud, and the Twin Cities Metro.</p>
+          <p>Based in Central Minnesota. Serving businesses statewide.</p>
           <ul style="margin-top:18px">
             <li><a href="mailto:${site.email}">${site.email}</a></li>
             ${site.phone ? `<li><a href="tel:${telHref}">${site.phone}</a></li>` : ''}

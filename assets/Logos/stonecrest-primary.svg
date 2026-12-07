@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 270 664 410">
+  <title>Stonecrest HR Services — primary stacked logo</title>
+  <g fill="#102D4D">
+    <path d="M312 431 C342 416 368 408 394 395 L452 352 L466 361 L512 313 L542 343 L551 343 L583 377 L598 370 L623 390 C648 406 679 417 712 431 C652 414 582 406 512 406 C441 406 371 414 312 431Z"></path>
+    <path d="M394 395 L452 352 L466 361 L512 313 L492 367 L512 389 L475 374 L452 365Z" fill="#FFFFFF"></path>
+    <path d="M520 333 L542 354 L550 354 L581 387 L550 367Z" fill="#FFFFFF"></path>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#102D4D">
+    <text x="512" y="559" font-size="116" letter-spacing="-3">Stonecrest</text>
+    <text x="512" y="636" font-size="49" letter-spacing="1">HR Services</text>
+  </g>
+  <g stroke="#102D4D" stroke-width="2">
+    <line x1="211" y1="619" x2="341" y2="619"></line>
+    <line x1="683" y1="619" x2="813" y2="619"></line>
+  </g>
+</svg>

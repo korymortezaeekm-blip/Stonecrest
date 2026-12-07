@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 3,
+  "name": "Stonecrest HR Services",
+  "namespace": "Stonecrest",
+  "files": [
+    "assets/Logos/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "stonecrest-primary.svg",
+        "stonecrest-horizontal.svg",
+        "stonecrest-mark.svg",
+        "stonecrest-reversed.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/stonecrest-primary.svg",
+          "id": "046d5d6cd9aa1d2925c2b88de021f386"
+        },
+        {
+          "path": "assets/Logos/stonecrest-horizontal.svg",
+          "id": "1a54f83a57dddcc05f174999817a637c"
+        },
+        {
+          "path": "assets/Logos/stonecrest-mark.svg",
+          "id": "7a1f631f907acf4faa57279a44e32b31"
+        },
+        {
+          "path": "assets/Logos/stonecrest-reversed.svg",
+          "id": "99222d719ca14dda47a0482c36445a02"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/stonecrest-horizontal.svg": {
+        "store": "blob",
+        "id": "1a54f83a57dddcc05f174999817a637c",
+        "bytes": 960,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/stonecrest-mark.svg": {
+        "store": "blob",
+        "id": "7a1f631f907acf4faa57279a44e32b31",
+        "bytes": 550,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/stonecrest-primary.svg": {
+        "store": "blob",
+        "id": "046d5d6cd9aa1d2925c2b88de021f386",
+        "bytes": 974,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/stonecrest-reversed.svg": {
+        "store": "blob",
+        "id": "99222d719ca14dda47a0482c36445a02",
+        "bytes": 1042,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 3526
+  }
+}

@@ -1,0 +1,88 @@
+/* Stonecrest HR Services — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-100: #ffffff; /* Page and document background. The logo's home is white. */
+  --surface-200: #f6f3ed; /* Parchment panels, letterhead bands, sidebar fills. */
+  --ink: #1e2630; /* Body text on surface-100 and surface-200. */
+  --ink-muted: #5b6472; /* Secondary text, captions, footer lines. */
+  --brand-navy: #102d4d; /* The brand color. Logo, headings, primary buttons, link text. */
+  --brand-navy-deep: #0a1f38; /* Hover and pressed states on brand-navy elements. */
+  --stone-border: #dcd6cb; /* Hairline rules, card borders, dividers — the flanking rules of the logo at interface scale. */
+  --accent-brass: #8c7034; /* Sparing accents: pull-quote rules, award marks, chart highlights. Never body text, never backgrounds. */
+}
+[data-theme="dark"] {
+  --surface-100: #121923;
+  --surface-200: #1a2330;
+  --ink: #e9edf3;
+  --ink-muted: #9ba7b6;
+  --brand-navy: #a9c4e2;
+  --brand-navy-deep: #c6d8ee;
+  --stone-border: #2d3a4b;
+  --accent-brass: #c9ae74;
+}
+:root {
+  --space-2: 8px; /* Tight gaps: icon to label, rule to text. */
+  --space-4: 16px; /* Default padding inside cards and buttons. */
+  --space-6: 24px; /* Gaps between sections and cards. */
+  --space-10: 40px; /* Page margins, letterhead insets. */
+  --radius-none: 0px; /* The default. The brand sits square: print pieces, panels, imagery. */
+  --radius-sm: 4px; /* Inputs and small controls on screens. */
+  --radius-md: 8px; /* Cards and buttons on screens. Nothing rounder. */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --text-display: 400 44px/50px var(--font-serif);
+  --text-heading: 400 30px/38px var(--font-serif);
+  --text-subheading: 700 21px/30px var(--font-serif);
+  --text-body: 400 16px/24px var(--font-sans);
+  --text-body-strong: 600 16px/24px var(--font-sans);
+  --text-small: 400 14px/20px var(--font-sans);
+  --text-overline: 600 12px/16px var(--font-sans);
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 50px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.heading {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.subheading {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}

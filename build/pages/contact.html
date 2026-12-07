@@ -1,0 +1,64 @@
+<!--{"title":"Book a Discovery Call | Stonecrest HR Services","description":"Book a complimentary 20-minute discovery call with Stonecrest HR Services, or send a quick note about your business's HR needs."}-->
+    <section class="hero hero--page">
+      {{topo}}
+      <div class="wrap">
+        <p class="eyebrow">Book a discovery call</p>
+        <h1>Let&rsquo;s talk about your business</h1>
+        <p class="lede">Book a complimentary 20-minute discovery call, or send a quick note below.</p>
+      </div>
+    </section>
+
+    <section class="section parchment">
+      <div class="wrap contact-grid">
+        <aside class="booking">
+          <p class="eyebrow" style="margin-bottom:18px">Stonecrest HR Discovery Call</p>
+          <h2>20 minutes, on us</h2>
+          <p>A short conversation about your team, your policies, and what&rsquo;s taking up your time. You&rsquo;ll leave with a clear idea of where to start, whether or not we work together.</p>
+          {{booking}}
+          <ol>
+            <li>Tell us a little about your business.</li>
+            <li>We reply within one business day with times that work.</li>
+            <li>We talk for 20 minutes. No jargon, no hard sell.</li>
+          </ol>
+          <div class="direct">
+            <a href="mailto:{{email}}">{{i:mail}} {{email}}</a>
+            {{phoneLink}}
+            <span style="display:inline-flex;gap:10px;align-items:center;color:#c5d1df">{{i:pin}} Central Minnesota, St. Cloud &amp; the Twin Cities Metro</span>
+          </div>
+        </aside>
+
+        <form class="form panel" id="contact-form" data-endpoint="{{formEndpoint}}" data-email="{{email}}" novalidate>
+          <h2 id="request">Send a quick note</h2>
+          <p>Fields marked optional can be skipped.</p>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field field--full"><label for="city">City / location <span class="opt">(optional)</span></label><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="St. Cloud, Maple Grove, Minneapolis&hellip;"></div>
+          <fieldset class="field--full">
+            <legend>Approximate team size</legend>
+            <div class="pills">
+              <label><input type="radio" name="team" value="1–10"><span>1&ndash;10</span></label>
+              <label><input type="radio" name="team" value="11–25"><span>11&ndash;25</span></label>
+              <label><input type="radio" name="team" value="26–50"><span>26&ndash;50</span></label>
+              <label><input type="radio" name="team" value="50+"><span>50+</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field--full">
+            <legend>How can we help?</legend>
+            <div class="pills">
+              <label><input type="radio" name="help" value="Ongoing Fractional HR"><span>Ongoing Fractional HR</span></label>
+              <label><input type="radio" name="help" value="Handbook / MN Compliance"><span>Handbook / MN Compliance</span></label>
+              <label><input type="radio" name="help" value="Hiring & Retention"><span>Hiring &amp; Retention</span></label>
+              <label><input type="radio" name="help" value="AI in HR Training"><span>AI in HR Training</span></label>
+              <label><input type="radio" name="help" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <div class="field field--full"><label for="message">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" rows="4"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field--full"><button class="btn btn--primary" type="submit">Request my discovery call {{i:arrow}}</button></div>
+          <p class="form-status" role="status" hidden></p>
+          <p class="fineprint">Please don&rsquo;t include confidential employee details here. We use what you send only to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+      </div>
+    </section>

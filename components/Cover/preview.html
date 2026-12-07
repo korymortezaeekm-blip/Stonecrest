@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body{margin:0;background:var(--surface-100)}
+  .wrap{position:relative;width:960px;height:288px}
+  svg{position:absolute;inset:0}
+  .navy{fill:var(--brand-navy)}
+  .relief{fill:var(--stone-border)}
+  .brass{fill:var(--accent-brass)}
+  .inkblock{fill:var(--ink)}
+  .ground{fill:var(--surface-100)}
+  .rule{stroke:var(--stone-border);stroke-width:1}
+  .name{position:absolute;left:40px;bottom:44px;font-family:Georgia,'Times New Roman',serif;font-size:72px;line-height:.95;color:var(--ink);max-width:440px}
+  .tag{position:absolute;left:42px;bottom:18px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- Derivation:
+blocks: brand-navy 200x224 slab bleeding the top edge; stone-border 152x168 relief; accent-brass 72x104 bleeding right; ink 200x24 base bar — sides are space-10/space-6 multiples, corners radius-none (the brand sits square)
+arrangement: one tall slab with satellites, right of x=480
+pattern: literal motif — the crest silhouette cut from the navy slab in ground color; three stone-border hairlines crossing the blocks ("hairline rules, dividers" per stone-border's usage; serif, editorial brand)
+scales: x pitch space-6 (24), block sides 40/152/200/224 = space-10 multiples, rules at 1px stone-border strength
+-->
+<svg viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg">
+  <line class="rule" x1="500" y1="84" x2="960" y2="84"/>
+  <line class="rule" x1="500" y1="144" x2="960" y2="144"/>
+  <line class="rule" x1="500" y1="204" x2="960" y2="204"/>
+  <rect class="navy" x="520" y="0" width="200" height="224"/>
+  <polygon class="ground" points="520,224 572,158 602,184 652,138 720,224"/>
+  <rect class="inkblock" x="520" y="248" width="200" height="24"/>
+  <rect class="relief" x="744" y="56" width="152" height="168"/>
+  <rect class="brass" x="904" y="120" width="56" height="104"/>
+</svg>
+<div class="name">Stonecrest HR&nbsp;Services</div>
+<div class="tag">Steady counsel at the summit of people matters.</div>
+</div>
+</body>
+</html>

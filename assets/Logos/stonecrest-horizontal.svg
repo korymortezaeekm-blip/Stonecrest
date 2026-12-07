@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 210">
+  <title>Stonecrest HR Services — horizontal lockup</title>
+  <g transform="translate(24,48) scale(0.62) translate(-312,-313)">
+    <g fill="#102D4D">
+      <path d="M312 431 C342 416 368 408 394 395 L452 352 L466 361 L512 313 L542 343 L551 343 L583 377 L598 370 L623 390 C648 406 679 417 712 431 C652 414 582 406 512 406 C441 406 371 414 312 431Z"></path>
+      <path d="M394 395 L452 352 L466 361 L512 313 L492 367 L512 389 L475 374 L452 365Z" fill="#FFFFFF"></path>
+      <path d="M520 333 L542 354 L550 354 L581 387 L550 367Z" fill="#FFFFFF"></path>
+    </g>
+  </g>
+  <line x1="302" y1="48" x2="302" y2="166" stroke="#102D4D" stroke-width="2"></line>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#102D4D">
+    <text x="334" y="110" font-size="84" letter-spacing="-2">Stonecrest</text>
+    <text x="337" y="160" font-size="38" letter-spacing="3">HR Services</text>
+  </g>
+</svg>

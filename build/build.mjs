@@ -14,7 +14,7 @@ const outDir = join(here, '..', 'site');
 ------------------------------------------------------------------- */
 const site = {
   url: 'https://stonecresthr.com',
-  email: 'hello@stonecresthr.com', // public contact address shown on the site
+  email: 'angelamortezaee@gmail.com', // public contact address shown on the site
   phone: '',                        // e.g. '(320) 555-0100' — leave '' to hide
   bookingUrl: '',                   // Calendly / Cal.com link for the 20-minute call — leave '' to use the form only
   formEndpoint: '',                 // e.g. a Formspree endpoint — leave '' to open the visitor's email app instead

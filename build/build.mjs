@@ -25,6 +25,7 @@ const nav = [
   ['index.html', 'Home'],
   ['services.html', 'Services'],
   ['ai-in-hr.html', 'AI in HR'],
+  ['training-tools.html', 'Training Tools'],
   ['how-we-work.html', 'How We Work'],
   ['about.html', 'About'],
 ];

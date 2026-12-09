@@ -44,6 +44,7 @@
   };
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('load', openFromHash);
 
   // Contact form: posts to the configured endpoint, or opens the visitor's email app if none is set.
   const form = document.getElementById('contact-form');

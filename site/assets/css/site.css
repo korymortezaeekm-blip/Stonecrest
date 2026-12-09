@@ -500,3 +500,15 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .svc-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .svc-group + .ticks { margin-top: 12px; }
 .svc-text { margin-top: 10px; font-size: 16px; color: var(--ink-muted); }
+
+/* Services list (home hero) */
+.console--services li { display: block; padding: 0; }
+.console--services li a { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 11px 0; color: #dbe4ef; text-decoration: none; }
+.console--services li a svg { width: 16px; height: 16px; color: var(--brass-on-dark); transition: transform .25s var(--ease); }
+.console--services li a:hover { color: #fff; }
+.console--services li a:hover svg { transform: translateX(4px); }
+a.console-foot { text-decoration: none; }
+.js .console li:nth-child(6) { animation-delay: 1.65s; } .js .console li:nth-child(7) { animation-delay: 1.8s; } .js .console li:nth-child(8) { animation-delay: 1.95s; }
+/* Service explanations */
+.svc .packages li:first-child { padding-top: 0; }
+.svc .packages { margin-top: 0; }

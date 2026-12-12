@@ -17,7 +17,7 @@ const site = {
   email: 'angela@stonecresthr.com', // public contact address shown on the site
   phone: '(320) 228-1680',                        // e.g. '(320) 555-0100' — leave '' to hide
   bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3m4bbnh0763oDSscpXM_g9rS9sLyFERBO6ZMB0n0iFg-ttb9CLrxYOP7N2Q9sFBRn_mjPgRWjA',                   // Calendly / Cal.com link for the 20-minute call — leave '' to use the form only
-  formEndpoint: '',                 // e.g. a Formspree endpoint — leave '' to open the visitor's email app instead
+  formEndpoint: 'https://formsubmit.co/ajax/angela@stonecresthr.com',                 // e.g. a Formspree endpoint — leave '' to open the visitor's email app instead
   linkedin: 'https://www.linkedin.com/in/angela-mortezaee',
 };
 

@@ -84,13 +84,22 @@
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          _subject: 'Website note from ' + data.name + ' — ' + data.company,
+          _template: 'table',
+          _captcha: 'false',
+          Name: data.name, Company: data.company, email: data.email,
+          Phone: data.phone || '—', City: data.city || '—',
+          'Approx. employees': data.team || '—', 'Interested in': data.help || '—',
+          Message: data.message || '—',
+        }),
       });
-      if (!res.ok) throw new Error(res.status);
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(res.status);
       form.reset();
       say('Thank you — your note is in. We’ll reply within one business day to set up your discovery call.', 'is-ok');
     } catch {
-      say('Something went wrong sending your note. Please email us directly at ' + to + '.', 'is-err');
+      say('Something went wrong sending your note. Please email us at ' + to + (form.dataset.phone ? ' or call ' + form.dataset.phone : '') + '.', 'is-err');
     } finally {
       btn.disabled = false;
     }

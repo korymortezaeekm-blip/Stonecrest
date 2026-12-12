@@ -164,6 +164,7 @@ ${body}
 ${file === 'contact.html' ? '' : `
   <div class="mobile-cta" id="mobile-cta"><a class="btn btn--primary" href="contact.html">Book a Free Discovery Call ${icon('arrow')}</a></div>`}
   <script src="assets/js/site.js" defer></script>
+  <script async src="https://stonecrest-crm.pages.dev/track.js"></script>
 </body>
 </html>
 `;

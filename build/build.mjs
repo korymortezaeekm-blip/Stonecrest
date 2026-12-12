@@ -15,7 +15,7 @@ const outDir = join(here, '..', 'site');
 const site = {
   url: 'https://stonecresthr.com',
   email: 'angela@stonecresthr.com', // public contact address shown on the site
-  phone: '',                        // e.g. '(320) 555-0100' — leave '' to hide
+  phone: '(320) 228-1680',                        // e.g. '(320) 555-0100' — leave '' to hide
   bookingUrl: '',                   // Calendly / Cal.com link for the 20-minute call — leave '' to use the form only
   formEndpoint: '',                 // e.g. a Formspree endpoint — leave '' to open the visitor's email app instead
   linkedin: 'https://www.linkedin.com/in/angela-mortezaee',
@@ -189,6 +189,7 @@ function render(src) {
     .replace(/\{\{i:(\w+)\}\}/g, (_, n) => icon(n))
     .replace(/\{\{topo\}\}/g, topo())
     .replace(/\{\{booking\}\}/g, bookingBlock)
+    .replace(/\{\{callNote\}\}/g, site.phone ? `<p class="hero-note">${icon('phone')} Or call <a href="tel:${telHref}">${site.phone}</a></p>` : '')
     .replace(/\{\{phoneLink\}\}/g, site.phone ? `<a href="tel:${telHref}">${icon('phone')} ${site.phone}</a>` : '')
     .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in site ? site[k] : m));
 }

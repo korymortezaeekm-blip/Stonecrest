@@ -537,3 +537,8 @@ a.console-foot { text-decoration: none; }
 .nav a { white-space: nowrap; }
 .cta .hero-note a { color: #fff; font-weight: 600; }
 .cta .hero-note { margin-top: 22px; font-size: 16px; }
+
+#book { scroll-margin-top: 90px; }
+#book .booking-embed { margin-top: 0; border: 1px solid var(--stone-border); border-radius: 8px; }
+#book .booking-embed iframe { height: 760px; }
+@media (max-width: 700px) { #book .booking-embed iframe { height: 900px; } }

@@ -7,7 +7,7 @@
         <p class="lede">Book a complimentary 20-minute discovery call, or send a quick note below.</p>
       </div>
     </section>
-
+{{bookingSection}}
     <section class="section parchment">
       <div class="wrap contact-grid">
         <aside class="booking">
@@ -16,8 +16,8 @@
           <p>A short conversation about your team, your policies, and what&rsquo;s taking up your time. You&rsquo;ll leave with a clear idea of where to start, whether or not we work together.</p>
           {{booking}}
           <ol>
-            <li>Tell us a little about your business.</li>
-            <li>We reply within one business day with times that work.</li>
+            <li>Pick a time above, or send a note and we&rsquo;ll reply within one business day.</li>
+            <li>You get a confirmation email with a Google Meet link.</li>
             <li>We talk for 20 minutes. No jargon, no hard sell.</li>
           </ol>
           <div class="direct">
@@ -28,8 +28,8 @@
         </aside>
 
         <form class="form panel" id="contact-form" data-endpoint="{{formEndpoint}}" data-email="{{email}}" novalidate>
-          <h2 id="request">Send a quick note</h2>
-          <p>Fields marked optional can be skipped.</p>
+          <h2 id="request">Prefer to send a note?</h2>
+          <p>Use this instead of booking online. Fields marked optional can be skipped.</p>
           <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -52,7 +52,7 @@
           </fieldset>
           <div class="field field--full"><label for="message">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" rows="4"></textarea></div>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="field--full"><button class="btn btn--primary" type="submit">Request my discovery call {{i:arrow}}</button></div>
+          <div class="field--full"><button class="btn btn--primary" type="submit">Send my note {{i:arrow}}</button></div>
           <p class="form-status" role="status" hidden></p>
           <p class="fineprint">Please don&rsquo;t include confidential employee details here. We use what you send only to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
         </form>

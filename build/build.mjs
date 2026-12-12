@@ -16,7 +16,7 @@ const site = {
   url: 'https://stonecresthr.com',
   email: 'angela@stonecresthr.com', // public contact address shown on the site
   phone: '(320) 228-1680',                        // e.g. '(320) 555-0100' — leave '' to hide
-  bookingUrl: '',                   // Calendly / Cal.com link for the 20-minute call — leave '' to use the form only
+  bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3m4bbnh0763oDSscpXM_g9rS9sLyFERBO6ZMB0n0iFg-ttb9CLrxYOP7N2Q9sFBRn_mjPgRWjA',                   // Calendly / Cal.com link for the 20-minute call — leave '' to use the form only
   formEndpoint: '',                 // e.g. a Formspree endpoint — leave '' to open the visitor's email app instead
   linkedin: 'https://www.linkedin.com/in/angela-mortezaee',
 };
@@ -171,8 +171,23 @@ ${file === 'contact.html' ? '' : `
 }
 
 const bookingBlock = site.bookingUrl
-  ? `<div class="booking-embed"><iframe src="${site.bookingUrl}" title="Book a 20-minute Stonecrest HR discovery call" loading="lazy"></iframe></div>`
+  ? `<a class="btn btn--light" href="#book">Pick a time ${icon('arrow')}</a>`
   : `<a class="btn btn--light" href="#request">Request a call time ${icon('arrow')}</a>`;
+
+// Full-width scheduler shown on the contact page when bookingUrl is set.
+const bookingSection = site.bookingUrl ? `
+    <section class="section" id="book">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Schedule online</p>
+          <h2>Pick a time for your 20-minute call</h2>
+          <p class="lede">Choose a time that works for you. You&rsquo;ll get a confirmation email with a Google Meet link, and you can cancel from that email if something comes up.</p>
+        </div>
+        <div class="booking-embed reveal"><iframe src="${site.bookingUrl}?gv=true" title="Book a 20-minute Stonecrest HR discovery call" loading="lazy"></iframe></div>
+        <p class="muted reveal" style="margin-top:18px;font-size:15px">Scheduler not loading? <a href="${site.bookingUrl}" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
+      </div>
+    </section>
+` : '';
 
 // Founder portrait: uses site/assets/img/angela-mortezaee.jpg when that file exists, otherwise a monogram.
 const hasPhoto = existsSync(join(outDir, 'assets', 'img', 'angela-mortezaee.jpg'));
@@ -189,6 +204,7 @@ function render(src) {
     .replace(/\{\{i:(\w+)\}\}/g, (_, n) => icon(n))
     .replace(/\{\{topo\}\}/g, topo())
     .replace(/\{\{booking\}\}/g, bookingBlock)
+    .replace(/\{\{bookingSection\}\}/g, bookingSection)
     .replace(/\{\{callNote\}\}/g, site.phone ? `<p class="hero-note">${icon('phone')} Or call <a href="tel:${telHref}">${site.phone}</a></p>` : '')
     .replace(/\{\{phoneLink\}\}/g, site.phone ? `<a href="tel:${telHref}">${icon('phone')} ${site.phone}</a>` : '')
     .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in site ? site[k] : m));

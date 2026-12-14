@@ -131,10 +131,10 @@ p { text-wrap: pretty; }
 }
 .site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .site-header.is-solid, .site-header.is-open {
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  background: rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: saturate(1.8) blur(22px); backdrop-filter: saturate(1.8) blur(22px);
   color: var(--brand-navy);
-  box-shadow: 0 1px 0 var(--stone-border);
+  box-shadow: 0 1px 0 rgba(220, 214, 203, .7), 0 10px 30px -18px rgba(10, 31, 56, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 .logo { display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
 .logo svg { width: 62px; height: auto; flex: none; }
@@ -552,7 +552,7 @@ a.console-foot { text-decoration: none; }
 .has-spot { position: relative; isolation: isolate; }
 .spotlight {
   position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgba(169, 196, 226, .16), rgba(169, 196, 226, .05) 45%, transparent 70%);
+  background: radial-gradient(280px circle at var(--sx, 50%) var(--sy, 50%), rgba(169, 196, 226, .16), rgba(169, 196, 226, .05) 45%, transparent 70%);
   transition: opacity .5s var(--ease);
 }
 .spotlight.is-on { opacity: 1; }
@@ -572,3 +572,7 @@ a.console-foot { text-decoration: none; }
 }
 .card--feature .card-glow { background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .14), transparent 65%); }
 .is-tilting .card-glow { opacity: 1; }
+
+/* Frosted header: keep the open mobile menu solid, and fall back to near-solid where blur is unsupported. */
+.site-header.is-open { background: rgba(255, 255, 255, .96); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header.is-solid { background: rgba(255, 255, 255, .95); } }

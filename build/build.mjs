@@ -24,6 +24,7 @@ const site = {
 const nav = [
   ['index.html', 'Home'],
   ['services.html', 'Services'],
+  ['minnesota-hr-compliance.html', 'MN Compliance'],
   ['ai-in-hr.html', 'AI in HR'],
   ['training-tools.html', 'Training Tools'],
   ['how-we-work.html', 'How We Work'],
@@ -158,7 +159,6 @@ ${body}
           <h2>Quick links</h2>
           <ul>
             ${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('\n            ')}
-            <li><a href="minnesota-hr-compliance.html">Minnesota HR Compliance Guide</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>

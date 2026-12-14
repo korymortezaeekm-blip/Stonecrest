@@ -72,6 +72,9 @@ function topo() {
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+// Strip tags and decode the few entities the pages use, for structured data.
+const entities = { amp: '&', rsquo: '\u2019', lsquo: '\u2018', ldquo: '\u201c', rdquo: '\u201d', mdash: '\u2014', ndash: '\u2013', middot: '\u00b7', nbsp: ' ', quot: '"' };
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&(\w+);/g, (m, e) => entities[e] ?? m).replace(/\s+/g, ' ').trim();
 const telHref = site.phone.replace(/[^\d+]/g, '');
 
 function layout(file, meta, body) {
@@ -79,8 +82,8 @@ function layout(file, meta, body) {
   const links = nav
     .map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`)
     .join('\n        ');
-  const jsonld = file !== 'index.html' ? '' : `
-  <script type="application/ld+json">${JSON.stringify({
+  const schemas = [];
+  if (file === 'index.html') schemas.push({
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: 'Stonecrest HR Services',
@@ -92,8 +95,20 @@ function layout(file, meta, body) {
     areaServed: ['Minnesota'],
     slogan: 'Strengthening the Foundation of Every Business',
     founder: { '@type': 'Person', name: 'Angela Mortezaee', jobTitle: 'Founder & Principal HR Consultant' },
-    knowsAbout: ['Fractional HR', 'Employee handbooks', 'Minnesota Earned Sick and Safe Time', 'Minnesota Paid Leave', 'Manufacturing HR', 'AI in HR'],
-  })}</script>`;
+    knowsAbout: ['Fractional HR', 'Employee handbooks', 'Minnesota Earned Sick and Safe Time', 'Minnesota Paid Leave', 'Minnesota pay transparency', 'Manufacturing HR', 'AI in HR'],
+    ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
+  });
+  // FAQ rich results: every <details><summary>…</summary><p>…</p></details> inside a .faq block.
+  const faqs = [];
+  for (const block of body.match(/<div class="faq[^"]*">[\s\S]*?<\/div>/g) || []) {
+    for (const [, q, a] of block.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)) {
+      faqs.push({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } });
+    }
+  }
+  if (faqs.length) schemas.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs });
+  const jsonld = schemas
+    .map((o) => `\n  <script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
+    .join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -143,6 +158,7 @@ ${body}
           <h2>Quick links</h2>
           <ul>
             ${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('\n            ')}
+            <li><a href="minnesota-hr-compliance.html">Minnesota HR Compliance Guide</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>

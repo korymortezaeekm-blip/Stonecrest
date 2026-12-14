@@ -5,8 +5,14 @@
   const mobileCta = document.getElementById('mobile-cta');
 
   // Header turns solid once the page scrolls; sticky mobile CTA appears after the hero.
+  const progress = document.createElement('span');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  header.appendChild(progress);
   const onScroll = () => {
     header.classList.toggle('is-solid', window.scrollY > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
     if (mobileCta) {
       const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 320;
       mobileCta.classList.toggle('is-shown', window.scrollY > 520 && !nearEnd);
@@ -32,7 +38,14 @@
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
+    els.forEach((el) => {
+      // Stagger items that sit side by side (cards in a grid) unless the page already set a delay.
+      if (!el.style.getPropertyValue('--d') && el.parentElement) {
+        const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+        if (sibs.length > 1) el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 0.08 + 's');
+      }
+      io.observe(el);
+    });
   } else {
     els.forEach((el) => el.classList.add('is-in'));
   }
@@ -45,6 +58,77 @@
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
   window.addEventListener('load', openFromHash);
+
+  // Pointer effects: desktop mouse only, and never when the visitor asks for reduced motion.
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !calm) {
+    // Run a handler at most once per animation frame.
+    const framed = (fn) => {
+      let ev = null;
+      return (e) => {
+        if (!ev) requestAnimationFrame(() => { fn(ev); ev = null; });
+        ev = e;
+      };
+    };
+
+    // Magnetic buttons: lean a few pixels toward the cursor.
+    document.querySelectorAll('.btn').forEach((btn) => {
+      if (btn.closest('.form, .mobile-cta')) return;
+      btn.classList.add('magnetic');
+      btn.addEventListener('pointermove', framed((e) => {
+        const b = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', ((e.clientX - b.left - b.width / 2) * 0.22).toFixed(1) + 'px');
+        btn.style.setProperty('--my', ((e.clientY - b.top - b.height / 2) * 0.3).toFixed(1) + 'px');
+        if (!btn.matches(':hover')) { btn.style.removeProperty('--mx'); btn.style.removeProperty('--my'); }
+      }));
+      btn.addEventListener('pointerleave', () => {
+        btn.style.removeProperty('--mx');
+        btn.style.removeProperty('--my');
+      });
+    });
+
+    // Cursor spotlight on the dark sections.
+    document.querySelectorAll('.hero, .cta, .dark').forEach((sec) => {
+      if (sec.closest('.site-footer')) return;
+      const spot = document.createElement('span');
+      spot.className = 'spotlight';
+      spot.setAttribute('aria-hidden', 'true');
+      sec.classList.add('has-spot');
+      sec.appendChild(spot);
+      sec.addEventListener('pointermove', framed((e) => {
+        const b = sec.getBoundingClientRect();
+        spot.style.setProperty('--sx', (e.clientX - b.left) + 'px');
+        spot.style.setProperty('--sy', (e.clientY - b.top) + 'px');
+        spot.classList.add('is-on');
+      }));
+      sec.addEventListener('pointerleave', () => spot.classList.remove('is-on'));
+    });
+
+    // Tilt cards, with a soft glow that follows the cursor.
+    document.querySelectorAll('.card, .app').forEach((card) => {
+      const glow = document.createElement('span');
+      glow.className = 'card-glow';
+      glow.setAttribute('aria-hidden', 'true');
+      card.classList.add('tilt');
+      card.appendChild(glow);
+      card.addEventListener('pointermove', framed((e) => {
+        if (!card.matches(':hover')) return;
+        const b = card.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        card.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        card.classList.add('is-tilting');
+      }));
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    });
+  }
 
   // Contact form: posts to the configured endpoint, or opens the visitor's email app if none is set.
   const form = document.getElementById('contact-form');

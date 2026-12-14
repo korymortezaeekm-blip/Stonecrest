@@ -542,3 +542,33 @@ a.console-foot { text-decoration: none; }
 #book .booking-embed { margin-top: 0; border: 1px solid var(--stone-border); border-radius: 8px; }
 #book .booking-embed iframe { height: 760px; }
 @media (max-width: 700px) { #book .booking-embed iframe { height: 900px; } }
+
+/* ---------- Pointer effects (added by site.js on mouse devices only) ---------- */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent-brass); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+.btn.magnetic { transform: translate(var(--mx, 0px), var(--my, 0px)); }
+.btn.magnetic:active { transform: translate(var(--mx, 0px), calc(var(--my, 0px) + 1px)); }
+
+.has-spot { position: relative; isolation: isolate; }
+.spotlight {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgba(169, 196, 226, .16), rgba(169, 196, 226, .05) 45%, transparent 70%);
+  transition: opacity .5s var(--ease);
+}
+.spotlight.is-on { opacity: 1; }
+
+.tilt { position: relative; transform-style: preserve-3d; }
+.js .tilt.is-tilting {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+  transition: transform .12s linear, border-color .25s var(--ease), box-shadow .25s var(--ease), opacity .7s var(--ease);
+  transition-delay: 0s;
+  border-color: var(--brand-navy);
+  box-shadow: 0 28px 54px -34px rgba(16, 45, 77, .5);
+}
+.card-glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), rgba(140, 112, 52, .13), transparent 65%);
+  transition: opacity .3s var(--ease);
+}
+.card--feature .card-glow { background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .14), transparent 65%); }
+.is-tilting .card-glow { opacity: 1; }

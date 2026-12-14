@@ -31,6 +31,9 @@ const nav = [
   ['about.html', 'About'],
 ];
 
+// Link the home page as ./ (the site root) rather than index.html, so search engines see one address for it.
+const link = (h) => (h === 'index.html' ? './' : h);
+
 const icons = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -52,7 +55,7 @@ const icon = (n) =>
 
 // Mountain-crest mark from assets/Logos, with the highlights cut out so it works on any ground.
 const mark = `<svg viewBox="300 300 424 144" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M312 431 C342 416 368 408 394 395 L452 352 L466 361 L512 313 L542 343 L551 343 L583 377 L598 370 L623 390 C648 406 679 417 712 431 C652 414 582 406 512 406 C441 406 371 414 312 431Z M394 395 L452 352 L466 361 L512 313 L492 367 L512 389 L475 374 L452 365Z M520 333 L542 354 L550 354 L581 387 L550 367Z"/></svg>`;
-const logo = `<a class="logo" href="index.html" aria-label="Stonecrest HR Services — home">${mark}<span class="logo-text"><span class="logo-name">Stonecrest</span><span class="logo-sub">HR SERVICES</span></span></a>`;
+const logo = `<a class="logo" href="./" aria-label="Stonecrest HR Services — home">${mark}<span class="logo-text"><span class="logo-name">Stonecrest</span><span class="logo-sub">HR SERVICES</span></span></a>`;
 
 // Topographic contour lines — the ridge line, drawn the way a survey map would.
 function topo() {
@@ -81,7 +84,7 @@ const telHref = site.phone.replace(/[^\d+]/g, '');
 function layout(file, meta, body) {
   const canonical = `${site.url}/${file === 'index.html' ? '' : file}`;
   const links = nav
-    .map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`)
+    .map(([href, label]) => `<a href="${link(href)}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`)
     .join('\n        ');
   const schemas = [];
   if (file === 'index.html') schemas.push({
@@ -158,7 +161,7 @@ ${body}
         <div>
           <h2>Quick links</h2>
           <ul>
-            ${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('\n            ')}
+            ${nav.map(([h, l]) => `<li><a href="${link(h)}">${l}</a></li>`).join('\n            ')}
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>

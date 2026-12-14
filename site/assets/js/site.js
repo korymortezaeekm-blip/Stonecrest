@@ -72,6 +72,38 @@
       };
     };
 
+    // Smooth scrolling for mouse wheels: glide to the new position instead of jumping.
+    // Trackpads (small deltas) already scroll smoothly, so they are left to the browser.
+    let goal = window.scrollY, gliding = 0;
+    const stopGlide = () => { cancelAnimationFrame(gliding); gliding = 0; };
+    const glide = () => {
+      const gap = goal - window.scrollY;
+      // Browsers may round scroll positions to whole pixels, so never take a step smaller than one.
+      if (Math.abs(gap) <= 1) { window.scrollTo({ top: goal, behavior: 'instant' }); gliding = 0; return; }
+      const step = gap * 0.14;
+      window.scrollTo({ top: window.scrollY + (Math.abs(step) < 1 ? Math.sign(gap) : step), behavior: 'instant' });
+      gliding = requestAnimationFrame(glide);
+    };
+    const scrollsItself = (el) => {
+      for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+      }
+      return false;
+    };
+    window.addEventListener('wheel', (e) => {
+      const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
+          Math.abs(px) < 50 || header.classList.contains('is-open') || scrollsItself(e.target)) { stopGlide(); return; }
+      e.preventDefault();
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (!gliding) goal = window.scrollY;
+      goal = Math.max(0, Math.min(max, goal + px));
+      if (!gliding) gliding = requestAnimationFrame(glide);
+    }, { passive: false });
+    // Anything else that moves the page (keys, scrollbar, links, touch) takes over at once.
+    ['keydown', 'pointerdown', 'touchstart', 'hashchange'].forEach((t) => window.addEventListener(t, stopGlide, { passive: true }));
+
     // Magnetic buttons: lean a few pixels toward the cursor.
     document.querySelectorAll('.btn').forEach((btn) => {
       if (btn.closest('.form, .mobile-cta')) return;

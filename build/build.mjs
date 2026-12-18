@@ -48,6 +48,7 @@ const icons = {
   pin: '<path d="M12 21s7-6.200 7-11.500A7 7 0 005 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   calendar: '<path d="M4 6h16v14H4V6zM4 10h16M8 3v5M16 3v5"/>',
+  linkedin: '<path d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.600c.600-1.100 1.900-1.900 3.500-1.900 3 0 3.500 2 3.500 4.600V20h-4v-5.500c0-1.300-.500-2.200-1.700-2.200-1.300 0-1.800 1-1.800 2.200V20h-4V9z"/>',
   link: '<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',
 };
 const icon = (n) =>
@@ -171,6 +172,7 @@ ${body}
           <ul style="margin-top:18px">
             <li><a href="mailto:${site.email}">${site.email}</a></li>
             ${site.phone ? `<li><a href="tel:${telHref}">${site.phone}</a></li>` : ''}
+            ${site.linkedin ? `<li><a href="${site.linkedin}" target="_blank" rel="noopener">Angela Mortezaee on LinkedIn</a></li>` : ''}
           </ul>
         </div>
       </div>

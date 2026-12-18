@@ -576,3 +576,17 @@ a.console-foot { text-decoration: none; }
 /* Frosted header: keep the open mobile menu solid, and fall back to near-solid where blur is unsupported. */
 .site-header.is-open { background: rgba(255, 255, 255, .96); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header.is-solid { background: rgba(255, 255, 255, .95); } }
+
+/* ---------- Ad measurement consent prompt ---------- */
+.consent {
+  position: fixed; left: 16px; bottom: 16px; z-index: 120; width: min(440px, calc(100vw - 32px));
+  background: #fff; color: var(--ink, #1E2630); border: 1px solid var(--stone-border); border-radius: 8px;
+  padding: 18px 20px; box-shadow: 0 24px 60px -24px rgba(10, 31, 56, .5); font-size: 14.5px; line-height: 1.5;
+}
+.consent b { color: var(--brand-navy); }
+.consent a { color: var(--brand-navy); }
+.consent-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.consent .btn { min-height: 40px; padding: 10px 18px; font-size: 14.5px; }
+.consent .btn--ghost { color: var(--brand-navy); border-color: var(--stone-border); }
+@media (max-width: 760px) { body.has-mobile-cta .consent { bottom: 92px; } }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--brand-navy); text-decoration: underline; cursor: pointer; }

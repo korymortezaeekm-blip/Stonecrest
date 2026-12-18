@@ -1,0 +1,92 @@
+    <section class="hero hero--page lp-hero">
+      {{topo}}
+      <div class="wrap">
+        <p class="eyebrow">{{lp:eyebrow}}</p>
+        <h1>{{lp:h1}}</h1>
+        <p class="lede">{{lp:lede}}</p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="#book">Book a free 20-minute call {{i:arrow}}</a>
+          <a class="btn btn--ghost" href="#request">Send a quick note</a>
+        </div>
+        {{callNote}}
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <dl class="stats reveal">
+          <div><dt>20+ yrs</dt><dd>Professional experience, more than a decade of it leading HR</dd></div>
+          <div><dt>SHRM-SCP</dt><dd>Senior certified HR professional, with an MBA</dd></div>
+          <div><dt>740</dt><dd>Employees in the largest workforce Angela has led HR for</dd></div>
+          <div><dt>Minnesota</dt><dd>Based in Central Minnesota, serving businesses statewide</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section parchment">
+      <div class="wrap split split--top">
+        <div class="reveal">
+          <p class="eyebrow">{{lp:whatEyebrow}}</p>
+          <h2>{{lp:whatTitle}}</h2>
+          <p class="lede">{{lp:whatLede}}</p>
+          <ul class="checks">
+{{lp:checks}}
+          </ul>
+        </div>
+        <div class="panel reveal" style="--d:.08s">
+          <h3>Your HR partner</h3>
+          <p style="font:400 26px/1.25 var(--font-serif);color:var(--brand-navy);margin-top:14px">Angela Mortezaee, MBA, SHRM-SCP</p>
+          <p class="muted" style="margin-top:12px">Angela has guided HR strategy for Central Minnesota manufacturers with workforces of up to 740 employees. She holds an MBA, the SHRM-SCP, and a Six Sigma Black Belt, and is a past president of Central MN SHRM.</p>
+          <p class="muted" style="margin-top:12px">You work with Angela directly. Every plan is customized to your business, so you only pay for what you need.</p>
+          <p style="margin-top:22px"><a class="link-arrow" href="#book">Book your free call {{i:arrow}}</a></p>
+        </div>
+      </div>
+    </section>
+{{bookingSection}}
+    <section class="section parchment">
+      <div class="wrap contact-grid">
+        <aside class="booking">
+          <p class="eyebrow" style="margin-bottom:18px">How it starts</p>
+          <h2>20 minutes, on us</h2>
+          <p>A short conversation about your team and what&rsquo;s taking up your time. You&rsquo;ll leave with a clear idea of where to start, whether or not we work together.</p>
+          <ol>
+            <li>Pick a time above, or send a note and we&rsquo;ll reply within one business day.</li>
+            <li>We review where you stand: handbook, onboarding documents, and compliance gaps.</li>
+            <li>We agree on a plan and a price before any work begins.</li>
+          </ol>
+          <div class="direct">
+            <a href="mailto:{{email}}">{{i:mail}} {{email}}</a>
+            {{phoneLink}}
+          </div>
+        </aside>
+
+        <form class="form panel" id="contact-form" data-endpoint="{{formEndpoint}}" data-email="{{email}}" data-phone="{{phone}}" novalidate>
+          <h2 id="request">Prefer to send a note?</h2>
+          <p>Tell us a little about your business and we&rsquo;ll reply within one business day.</p>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field field--full"><label for="team">Approximate number of employees <span class="opt">(optional)</span></label><input id="team" name="team" type="text" inputmode="numeric" autocomplete="off"></div>
+          <input type="hidden" name="help" value="{{lp:help}}">
+          <div class="field field--full"><label for="message">What&rsquo;s going on? <span class="opt">(optional)</span></label><textarea id="message" name="message" rows="4"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field--full"><button class="btn btn--primary" type="submit">Send my note {{i:arrow}}</button></div>
+          <p class="form-status" role="status" hidden></p>
+          <p class="fineprint">Please don&rsquo;t include confidential employee details here. We use what you send only to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Common questions</p>
+          <h2>Before you call</h2>
+        </div>
+        <div class="faq reveal">
+{{lp:faq}}
+        </div>
+        <p class="reveal" style="margin-top:32px"><a class="link-arrow" href="services.html">See all eight services {{i:arrow}}</a></p>
+      </div>
+    </section>

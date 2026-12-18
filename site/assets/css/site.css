@@ -578,3 +578,10 @@ a.console-foot { text-decoration: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header.is-solid { background: rgba(255, 255, 255, .95); } }
 
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--brand-navy); text-decoration: underline; cursor: pointer; }
+
+/* ---------- Ad landing pages ---------- */
+.lp-hero h1 { max-width: 20ch; }
+.lp-hero .btn-row { margin-top: 32px; }
+.lp-hero .hero-note a { color: #fff; font-weight: 600; }
+.lp-hero + .section .stats dt { font-size: clamp(26px, 2.8vw, 36px); white-space: nowrap; }
+.split h2 + .lede { margin-top: 16px; }

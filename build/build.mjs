@@ -120,7 +120,7 @@ function layout(file, meta, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${meta.title}</title>
   <meta name="description" content="${esc(meta.description)}">
-  <link rel="canonical" href="${canonical}">
+  <link rel="canonical" href="${canonical}">${meta.noindex ? '\n  <meta name="robots" content="noindex">' : ''}
   <meta name="theme-color" content="#0a1f38">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stonecrest HR Services">
@@ -237,6 +237,69 @@ for (const file of files) {
   if (!m) throw new Error(`${file}: missing <!--{"title":…,"description":…}--> on the first line`);
   writeFileSync(join(outDir, file), layout(file, JSON.parse(m[1]), render(raw.slice(m[0].length))));
   console.log('built', file);
+}
+
+// Ad landing pages: one template (build/landing.html), one page per ad group. Kept out of the menu,
+// the sitemap and Google's index, because they exist for visitors arriving from an ad.
+const check = (t, d) => `            <li><span class="tick">${icon('check')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`;
+const qa = (q, a) => `          <details><summary>${q}</summary><p>${a}</p></details>`;
+const sharedFaq = [
+  qa('What does it cost?', 'It depends on what you need, so we quote after the free discovery call. Ongoing plans are a set monthly amount, projects are a fixed price quoted up front, and one-off help is billed hourly. You agree to the price before any work begins.'),
+  qa('Do you work on site or remotely?', 'Both. We are based in Central Minnesota and work with businesses statewide, on site when it helps and by phone or video the rest of the time.'),
+  qa('Is this legal advice?', 'No. We provide human resources consulting and operational support, not formal legal counsel. When something needs an employment attorney, we will say so.'),
+];
+const landings = [
+  { file: 'fractional-hr.html', help: 'Fractional HR (ad)',
+    title: 'Fractional HR for Minnesota Employers | Stonecrest HR Services',
+    description: 'Senior HR leadership for your business without the cost of a full-time HR Director. Book a free 20-minute discovery call.',
+    eyebrow: 'Fractional HR for Minnesota employers',
+    h1: 'Senior HR leadership, without the full-time hire',
+    lede: 'Get an experienced HR leader on your team for the hours you actually need. Practical, ongoing HR support, customized to your business.',
+    whatEyebrow: 'What fractional HR covers', whatTitle: 'Your HR department, part-time',
+    whatLede: 'A set monthly plan built around your business. Typical work includes:',
+    checks: [
+      check('Day-to-day manager support', 'A person to call about attendance, performance, and tough employee conversations before they become bigger problems.'),
+      check('Minnesota compliance kept current', 'Earned Sick and Safe Time, Minnesota Paid Leave, handbooks, I-9s, and personnel files reviewed and kept up to date.'),
+      check('Hiring and onboarding', 'Job postings, offers, and an onboarding process that helps new hires stay.'),
+      check('Leave and benefits administration', 'Leave of absence monitoring, benefits enrollment, and pay structure questions handled.'),
+    ],
+    faq: [qa('How many hours is a fractional plan?', 'There is no fixed package. Some clients need a few hours a month, others a day or more a week. We set the scope together after your discovery call and adjust it as your needs change.'), ...sharedFaq] },
+  { file: 'interim-hr.html', help: 'Interim HR (ad)',
+    title: 'Interim HR Leadership in Minnesota | Stonecrest HR Services',
+    description: 'Experienced interim HR coverage when your HR leader leaves or is on leave. Book a free 20-minute discovery call.',
+    eyebrow: 'Interim HR leadership',
+    h1: 'HR coverage when your HR seat is empty',
+    lede: 'When your HR leader resigns, goes on leave, or you are between hires, we step in so payroll changes, employee issues, and compliance keep moving.',
+    whatEyebrow: 'What interim coverage looks like', whatTitle: 'Steady hands while you fill the role',
+    whatLede: 'Coverage for a few weeks or several months, on site or remote:',
+    checks: [
+      check('Fast start', 'We learn your people, policies, and open issues quickly, so nothing sits waiting for the next hire.'),
+      check('Employee relations handled', 'Investigations, performance issues, and terminations handled fairly and documented properly.'),
+      check('Compliance does not slip', 'Leave requests, Minnesota Paid Leave, ESST, and required notices stay on track.'),
+      check('Help hiring the replacement', 'We can define the role, screen candidates, and hand off cleanly to your new HR leader.'),
+    ],
+    faq: [qa('How quickly can you start?', 'Usually within days of the discovery call, depending on current client load. We will tell you on the call exactly when we can begin.'), ...sharedFaq] },
+  { file: 'hr-consulting.html', help: 'HR consulting (ad)',
+    title: 'HR Consulting for Minnesota Small Businesses | Stonecrest HR Services',
+    description: 'Outsourced HR help for Minnesota businesses: handbooks, compliance, employee issues, and hiring. Book a free 20-minute discovery call.',
+    eyebrow: 'HR consulting for Minnesota businesses',
+    h1: 'HR help for businesses without an HR department',
+    lede: 'Hand off the handbook, the compliance questions, and the difficult employee situations to an experienced HR consultant, on a project or ongoing basis.',
+    whatEyebrow: 'Where we help most', whatTitle: 'Practical HR support, sized to your business',
+    whatLede: 'Use us for a single project, as-needed questions, or an ongoing plan:',
+    checks: [
+      check('Handbooks and policies', 'An employee handbook written for your business and current with Minnesota law.'),
+      check('Compliance audits', 'FLSA classification, I-9s, and personnel files checked, with a plain list of what to fix first.'),
+      check('Employee issues', 'Guidance on attendance, performance, complaints, and terminations when you need it.'),
+      check('Hiring support', 'Hourly recruiting support, offers, and onboarding so good people start well.'),
+    ],
+    faq: [qa('Can I hire you for one project?', 'Yes. A handbook, an HR audit, or help with one situation can each be a stand-alone project with a fixed price or an hourly rate. An ongoing plan is optional.'), ...sharedFaq] },
+];
+const landingTpl = readFileSync(join(pagesDir, '..', 'landing.html'), 'utf8');
+for (const lp of landings) {
+  const src = landingTpl.replace(/\{\{lp:(\w+)\}\}/g, (_, k) => (Array.isArray(lp[k]) ? lp[k].join('\n') : lp[k]));
+  writeFileSync(join(outDir, lp.file), layout(lp.file, { title: lp.title, description: lp.description, noindex: true }, render(src)));
+  console.log('built', lp.file, '(ad landing page)');
 }
 
 writeFileSync(join(outDir, 'sitemap.xml'),

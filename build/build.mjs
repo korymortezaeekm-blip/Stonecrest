@@ -80,6 +80,23 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // Strip tags and decode the few entities the pages use, for structured data.
 const entities = { amp: '&', rsquo: '\u2019', lsquo: '\u2018', ldquo: '\u201c', rdquo: '\u201d', mdash: '\u2014', ndash: '\u2013', middot: '\u00b7', nbsp: ' ', quot: '"' };
 const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&(\w+);/g, (m, e) => entities[e] ?? m).replace(/\s+/g, ' ').trim();
+const testimonials = `
+    <section class="section testimonials">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">In their words</p>
+          <h2>What it&rsquo;s like to work with Angela</h2>
+        </div>
+        <div class="quotes reveal">
+          <figure class="quote"><blockquote>&ldquo;She will cheer and celebrate success when earned, she will coach and have those difficult discussions when warranted. Angie was a solid resource for me when dealing with employee issues and difficult situations.&rdquo;</blockquote><figcaption><b>Jane K.</b><span>Manager who reported to Angela</span></figcaption></figure>
+          <figure class="quote"><blockquote>&ldquo;She demonstrated a strong business acumen and understands the balance between managing a company&rsquo;s culture and effectively running a business.&rdquo;</blockquote><figcaption><b>Paul G.</b><span>Leadership colleague</span></figcaption></figure>
+          <figure class="quote"><blockquote>&ldquo;Angie excels in the world of HR by being an advocate for both the company and the people that work there.&rdquo;</blockquote><figcaption><b>Jessica G.</b><span>HR team member who reported to Angela</span></figcaption></figure>
+          <figure class="quote"><blockquote>&ldquo;Her leadership skills and dedication to fostering a positive company culture were exemplary.&rdquo;</blockquote><figcaption><b>Claudio V.</b><span>Colleague of more than three years</span></figcaption></figure>
+        </div>
+        <p class="quotes-src reveal">Excerpts from recommendations on <a href="${site.linkedin}" target="_blank" rel="noopener">Angela&rsquo;s LinkedIn profile</a>, from people she worked with before founding Stonecrest.</p>
+      </div>
+    </section>
+`;
 const telHref = site.phone.replace(/[^\d+]/g, '');
 
 function layout(file, meta, body) {
@@ -227,6 +244,7 @@ function render(src) {
     .replace(/\{\{topo\}\}/g, topo())
     .replace(/\{\{booking\}\}/g, bookingBlock)
     .replace(/\{\{bookingSection\}\}/g, bookingSection)
+    .replace(/\{\{testimonials\}\}/g, testimonials)
     .replace(/\{\{callNote\}\}/g, site.phone ? `<p class="hero-note">${icon('phone')} Or call <a href="tel:${telHref}">${site.phone}</a></p>` : '')
     .replace(/\{\{phoneLink\}\}/g, site.phone ? `<a href="tel:${telHref}">${icon('phone')} ${site.phone}</a>` : '')
     .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in site ? site[k] : m));

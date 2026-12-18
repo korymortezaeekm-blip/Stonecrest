@@ -213,7 +213,7 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(res.status);
       form.reset();
-      // Tell Google Ads a lead came in (only if the visitor accepted ad measurement; no form contents are sent).
+      // Tell Google Ads a lead came in (only for visitors who came from an ad; no form contents are sent).
       if (typeof window.scTrackLead === 'function') window.scTrackLead();
       say('Thank you — your note is in. We’ll reply within one business day to set up your discovery call.', 'is-ok');
     } catch {

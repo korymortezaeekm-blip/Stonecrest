@@ -1,5 +1,5 @@
-// Stonecrest HR Services — Google Ads lead measurement, loaded only with the visitor's consent.
-// Nothing here runs Google's tag until the visitor accepts. No contact form contents are ever sent.
+// Stonecrest HR Services — Google Ads lead measurement for visitors who arrive from one of our ads.
+// Visitors can turn it off on the privacy page. No contact form contents are ever sent.
 (() => {
   const AW = 'AW-18553119649';
   const FORM_LEAD = AW + '/y-gUCOXz9s4dEKHH6I5F';   // "Stonecrest HR | Contact form | Confirmed"
@@ -21,7 +21,7 @@
   const load = () => {
     if (loaded) return;
     loaded = true;
-    // If the visitor moved to another page before answering, put the ad click id back so it is counted.
+    // Keep the ad click id on the address so it is counted.
     try {
       const saved = JSON.parse(get(sessionStorage, CLICK) || '[]');
       const url = new URL(location.href);
@@ -44,46 +44,31 @@
     window.scTrackLead = () => window.gtag('event', 'conversion', { send_to: FORM_LEAD });
   };
 
-  let bar = null;
-  const close = () => { if (bar) { bar.remove(); bar = null; } };
-  const choose = (yes) => {
-    set(localStorage, CHOICE, yes ? 'granted' : 'denied');
-    close();
-    if (yes) load();
-    else if (loaded) {
+  // Measurement runs for visitors who came from one of our Google ads, unless they turned it off
+  // on the privacy page. Visitors who never clicked an ad are not measured at all.
+  const state = () => get(localStorage, CHOICE);
+  if (fromAd && state() !== 'denied') set(localStorage, CHOICE, 'granted');
+  if (state() === 'granted') load();
+
+  const show = () => {
+    const off = state() === 'denied';
+    document.querySelectorAll('[data-consent-state]').forEach((el) => {
+      el.textContent = off ? 'Ad measurement is turned off on this device.' : 'Ad measurement is allowed on this device.';
+    });
+    document.querySelectorAll('[data-consent-toggle]').forEach((el) => { el.textContent = off ? 'Turn it back on' : 'Turn it off'; });
+  };
+  const toggle = () => {
+    const off = state() === 'denied';
+    set(localStorage, CHOICE, off ? 'allowed' : 'denied');
+    if (!off && loaded) {
       window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' });
       window.scTrackLead = null;
     }
-    document.querySelectorAll('[data-consent-state]').forEach(show);
+    show();
   };
-  const open = () => {
-    if (bar) return;
-    bar = document.createElement('div');
-    bar.className = 'consent';
-    bar.setAttribute('role', 'dialog');
-    bar.setAttribute('aria-label', 'Advertising measurement');
-    bar.innerHTML =
-      '<p><b>Okay to measure our ads?</b> If you accept, Google Ads will record whether an ad led to a call or a contact form being sent. ' +
-      'What you write in the form is never shared. <a href="privacy.html#advertising">Privacy policy</a></p>' +
-      '<div class="consent-actions"><button type="button" class="btn btn--ghost btn--sm" data-no>Decline</button>' +
-      '<button type="button" class="btn btn--primary btn--sm" data-yes>Accept</button></div>';
-    bar.querySelector('[data-yes]').addEventListener('click', () => choose(true));
-    bar.querySelector('[data-no]').addEventListener('click', () => choose(false));
-    document.body.appendChild(bar);
-  };
-  const show = (el) => {
-    const c = get(localStorage, CHOICE);
-    el.textContent = c === 'granted' ? 'You have accepted ad measurement on this device.'
-      : c === 'denied' ? 'You have declined ad measurement on this device.'
-      : 'You have not made a choice on this device, so ad measurement is off.';
-  };
-
-  const choice = get(localStorage, CHOICE);
-  if (choice === 'granted') load();
   const ready = () => {
-    if (!choice && fromAd) open();
-    document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', open));
-    document.querySelectorAll('[data-consent-state]').forEach(show);
+    document.querySelectorAll('[data-consent-toggle]').forEach((b) => b.addEventListener('click', toggle));
+    show();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

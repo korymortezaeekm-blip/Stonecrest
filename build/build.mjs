@@ -119,6 +119,16 @@ function layout(file, meta, body) {
     knowsAbout: ['Fractional HR', 'Employee handbooks', 'Minnesota Earned Sick and Safe Time', 'Minnesota Paid Leave', 'Minnesota pay transparency', 'Manufacturing HR', 'AI in HR'],
     ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
   });
+  if (meta.service) schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: meta.service,
+    name: `${meta.service} services in Minnesota`,
+    description: meta.description,
+    url: canonical,
+    areaServed: { '@type': 'State', name: 'Minnesota' },
+    provider: { '@type': 'ProfessionalService', name: 'Stonecrest HR Services', url: site.url, ...(site.phone ? { telephone: site.phone } : {}) },
+  });
   // FAQ rich results: every <details><summary>…</summary><p>…</p></details> inside a .faq block.
   const faqs = [];
   for (const block of body.match(/<div class="faq[^"]*">[\s\S]*?<\/div>/g) || []) {

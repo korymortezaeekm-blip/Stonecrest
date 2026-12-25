@@ -123,10 +123,10 @@ function layout(file, meta, body) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: meta.service,
-    name: `${meta.service} services in Minnesota`,
+    name: `${meta.service} services in ${meta.areaLabel || 'Minnesota'}`,
     description: meta.description,
     url: canonical,
-    areaServed: { '@type': 'State', name: 'Minnesota' },
+    areaServed: meta.areas ? meta.areas.map((name) => ({ '@type': 'City', name })) : { '@type': 'State', name: 'Minnesota' },
     provider: { '@type': 'ProfessionalService', name: 'Stonecrest HR Services', url: site.url, ...(site.phone ? { telephone: site.phone } : {}) },
   });
   // FAQ rich results: every <details><summary>…</summary><p>…</p></details> inside a .faq block.
@@ -194,7 +194,7 @@ ${body}
         </div>
         <div>
           <h2>Service area</h2>
-          <p>Based in Central Minnesota. Serving businesses statewide.</p>
+          <p>Based in Central Minnesota. Serving <a href="fractional-hr-st-cloud.html">St. Cloud &amp; Central Minnesota</a>, the <a href="fractional-hr-twin-cities.html">Twin Cities</a>, and businesses statewide.</p>
           <ul style="margin-top:18px">
             <li><a href="mailto:${site.email}">${site.email}</a></li>
             ${site.phone ? `<li><a href="tel:${telHref}">${site.phone}</a></li>` : ''}

@@ -4,8 +4,9 @@
   const AW = 'AW-18553119649';
   const FORM_LEAD = AW + '/y-gUCOXz9s4dEKHH6I5F';   // "Stonecrest HR | Contact form | Confirmed"
   const CALL_LEAD = AW + '/cQw_COLz9s4dEKHH6I5F';   // "Stonecrest HR | Website call | 60 seconds"
+  const BOOKING = AW + '/kCODCLjsrdodEKHH6I5F';     // "Stonecrest HR | Booking calendar | Started" (observe only)
   const PHONE = '(320) 228-1680';
-  const CHOICE = 'sc_ads_consent', CLICK = 'sc_ad_click';
+  const CHOICE = 'sc_ads_consent', CLICK = 'sc_ad_click', BOOKED = 'sc_booking_started';
 
   const get = (s, k) => { try { return s.getItem(k); } catch { return null; } };
   const set = (s, k, v) => { try { s.setItem(k, v); } catch { /* storage blocked */ } };
@@ -42,6 +43,25 @@
     document.head.appendChild(s);
     // Called by site.js only after the contact form has been delivered successfully.
     window.scTrackLead = () => window.gtag('event', 'conversion', { send_to: FORM_LEAD });
+    watchBooking();
+  };
+
+  // The booking calendar is Google's own page inside ours, so we can't see a finished booking.
+  // We count, once per visit, that someone clicked into the calendar or opened it in a new tab.
+  const startedBooking = () => {
+    if (state() === 'denied' || get(sessionStorage, BOOKED)) return;
+    set(sessionStorage, BOOKED, '1');
+    window.gtag('event', 'conversion', { send_to: BOOKING });
+  };
+  const watchBooking = () => {
+    // Clicking inside an embedded page moves focus to it, which this page sees as losing focus.
+    window.addEventListener('blur', () => setTimeout(() => {
+      const el = document.activeElement;
+      if (el && el.tagName === 'IFRAME' && el.closest('.booking-embed')) startedBooking();
+    }));
+    document.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('a[href*="calendar.google.com/calendar/appointments"]')) startedBooking();
+    });
   };
 
   // Measurement runs for visitors who came from one of our Google ads, unless they turned it off
